@@ -1,0 +1,84 @@
+{{ define "main" }}
+
+<h1>About</h1>
+
+<div style="display: flex; align-items: start;">
+    <img src="/pfp.png" style="display: inline; width: 180px; height: 175px; border-radius: 90%; margin-right : 30px;" />
+
+    <p>
+        gm folks, I am <strong>Moinak Niyogi</strong>, <br /><br />
+        Intern @ <a href="https://gurgaon.haryanapolice.gov.in/" target="_blank">Gurugram Police Cyber Cell</a><br />
+        Ex-Research Intern @ <a href="https://iiitkalyani.ac.in/index.php" target="_blank">IIIT Kalyani</a> <br />
+        Secretary & RD Lead @ <a href="https://acssociety.com/" target="_blank">Association for Cyber Security</a> <br />
+        Mentor @ <a href="https://albussec.com/" target="_blank">Albus Security</a>
+    </p>
+</div>
+
+
+<h1>Life Updates <a href="/timeline">(more)</a></h1>
+
+<div class="posts-list">
+    {{ with .Site.GetPage "/timeline" }}
+    {{ range first 3 (sort .Data.Pages "Date" "desc" (where .Pages ".Params.private" "!=" true))}}
+    <div class="post">
+        <p>
+        <div class="date">{{ .PublishDate.Format "Jan. 2006" }}</div>
+        <h1><a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a></h1>
+        {{ .Summary }}
+        </p>
+    </div>
+    {{ end }}
+    {{ end }}
+</div>
+
+<!-- <h1>Recent Projects <a href="/projects">(more)</a></h1>
+
+<div class="posts-list">
+    {{ with .Site.GetPage "/projects" }}
+    {{ range first 3 (sort .Data.Pages "Date" "desc" (where .Pages ".Params.private" "!=" true))}}
+    <div class="post">
+        <p>
+        <div class="date">{{ .PublishDate.Format "Jan. 2006" }}</div>
+        <h1><a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a></h1>
+        {{ .Summary }}
+        </p>
+    </div>
+    {{ end }}
+    {{ end }}
+</div> -->
+
+<!-- <h1>Pictures</h1>
+
+<div class="image-grid">
+    {{ with .Site.GetPage "/projects" }}
+    {{ range first 3 (sort .Data.Pages "Date" "desc")}}
+    <a href="{{ .Permalink }}" title="{{ .Title }}">
+        {{ $image := .Page.Resources.GetMatch .Params.image }}
+        {{ with $image }}
+        {{ $thumb := .Resize "400x" }}
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ .Title }}" class="img-responsive">
+        {{end}}
+    </a>
+    {{ end }}
+    {{ end }}
+</div> -->
+
+<br />
+<br />
+
+<!-- social links -->
+
+<center>
+    <h1>Connect with me</h1>
+
+    <div class="social-links">
+        <a href="https://github.com/Cyberninja30" target="_blank">Github</a> ·
+        <a href="https://x.com/CyberXNinja_30" target="_blank">Twitter</a> ·
+        <a href="https://www.linkedin.com/in/moinak-niyogi/" target="_blank">Linkedin</a> ·
+        <a href="https://medium.com/@Moinak_mnx" target="_blank">Medium</a> ·
+        <a href="https://instagram.com/ankushKun_" target="_blank">Instagram</a> ·
+        <a href="https://www.reddit.com/user/FaithlessnessNo4481/" target="_blank">Reddit</a> .
+    </div>
+</center>
+
+{{ end }}
